@@ -33,3 +33,21 @@ test("US-02: invalid status returns 400 with error message", async () => {
   assert.equal(res.status, 400);
   assert.deepEqual(await res.json(), { error: "Status must be todo, doing or done" });
 });
+
+test("US-03: assignee is saved and returned", async () => {
+  const res = await json("POST", "/api/tasks", { title: "Assign me", assignee: "Lan" });
+  assert.equal(res.status, 201);
+  assert.equal((await res.json()).assignee, "Lan");
+});
+
+test("US-03: empty assignee is stored as null (card shows Unassigned)", async () => {
+  const res = await json("POST", "/api/tasks", { title: "No owner", assignee: "  " });
+  assert.equal(res.status, 201);
+  assert.equal((await res.json()).assignee, null);
+});
+
+test("US-03: assignee longer than 50 chars returns 400", async () => {
+  const res = await json("POST", "/api/tasks", { title: "x", assignee: "a".repeat(51) });
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { error: "Assignee must be at most 50 characters" });
+});
