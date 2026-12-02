@@ -28,6 +28,14 @@ export default function App() {
     } catch (err) { setError((err as Error).message); }
   }
 
+  const next = (s: Status) => STATUSES[STATUSES.findIndex(c => c.key === s) + 1];
+  async function move(t: Task) {
+    const target = next(t.status);
+    if (!target) return;
+    try { await api.update(t.id, { title: t.title, assignee: t.assignee, status: target.key }); setError(""); await refresh(); }
+    catch (err) { setError((err as Error).message); }
+  }
+
   function edit(t: Task) { setEditingId(t.id); setTitle(t.title); setAssignee(t.assignee ?? ""); setStatus(t.status); }
 
   async function remove(t: Task) {
@@ -57,7 +65,7 @@ export default function App() {
               <article key={t.id}>
                 <strong>{t.title}</strong>
                 <small>{t.assignee ?? "Unassigned"} · {new Date(t.createdAt).toLocaleDateString()}</small>
-                <div><button onClick={() => edit(t)}>Edit</button><button onClick={() => remove(t)}>Delete</button></div>
+                <div>{next(t.status) && <button onClick={() => move(t)}>Move to {next(t.status)!.label}</button>}<button onClick={() => edit(t)}>Edit</button><button onClick={() => remove(t)}>Delete</button></div>
               </article>
             ))}
           </section>
@@ -66,3 +74,5 @@ export default function App() {
     </main>
   );
 }
+
+

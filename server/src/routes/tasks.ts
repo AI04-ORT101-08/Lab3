@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, Response } from "express";
 import { prisma } from "../db.js";
 import { taskSchema } from "../validation.js";
 
@@ -8,7 +8,7 @@ function parseId(raw: string): number | null {
   const n = Number(raw);
   return Number.isInteger(n) && n > 0 ? n : null;
 }
-const bad = (res: any, msg: string) => res.status(400).json({ error: msg });
+const bad = (res: Response, msg: string) => res.status(400).json({ error: msg });
 
 tasksRouter.get("/", async (_req, res) => {
   res.json(await prisma.task.findMany({ orderBy: { createdAt: "asc" } }));
@@ -46,3 +46,4 @@ tasksRouter.delete("/:id", async (req, res) => {
   await prisma.task.delete({ where: { id } });
   res.status(204).end();
 });
+

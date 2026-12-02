@@ -21,7 +21,7 @@ Single-board task tracker for small student teams. Entity: `Task` (title, assign
 ## Structure
 ```
 client/src/   main.tsx, App.tsx, api.ts, styles.css
-server/src/   index.ts, db.ts, validation.ts, routes/tasks.ts
+server/src/   index.ts, app.ts, db.ts, validation.ts, routes/tasks.ts, *.test.ts
 server/prisma/schema.prisma
 docs/PRD.md
 ```
@@ -40,3 +40,11 @@ docs/PRD.md
 - Do not add dependencies without asking.
 - Only implement what is asked. List suggestions separately.
 - Update this file when commands or structure change.
+
+## Rules learned (Lab 3)
+- One user story per branch and per PR. Branch name: `feat/us-XX-<name>`.
+- Use plan mode for anything touching several files; record the plan in `docs/notes/us-XX.md`.
+- No `any`: use Express types (`Response`, `Request`). A reviewer already flagged this once.
+- API tests live in `server/src/*.test.ts` and use `server/.env.test` (separate SQLite file); never test against the dev DB.
+- The Express app is built in `server/src/app.ts` (`createApp`); `index.ts` only starts the server.
+
